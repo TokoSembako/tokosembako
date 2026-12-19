@@ -1,0 +1,527 @@
+/* ============================================================
+   SISTEM INFORMASI PENJUALAN SEMBAKO
+   Tema: Putih, Biru Navy (#1B365D), Hijau (#198754)
+   Minimalis, Elegan, Profesional, Responsif
+   ============================================================ */
+
+:root {
+  --navy-900: #10243E;
+  --navy-800: #1B365D;
+  --navy-700: #244675;
+  --navy-100: #EBF1F8;
+  --green-700: #146C43;
+  --green-600: #198754;
+  --green-100: #E7F5EE;
+  --bg-body: #F4F6F9;
+  --border-color: #E2E8F0;
+  --text-main: #1E293B;
+  --text-muted: #64748B;
+  --sidebar-width: 260px;
+}
+
+body {
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.935rem;
+}
+
+/* Layout Wrapper */
+.app-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.app-sidebar {
+  width: var(--sidebar-width);
+  background: var(--navy-800);
+  color: #FFFFFF;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1040;
+  transition: transform 0.2s ease;
+}
+
+.sidebar-brand {
+  padding: 1.15rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sidebar-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--green-600);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.sidebar-brand-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+  color: #fff;
+}
+
+.sidebar-brand-sub {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.sidebar-nav {
+  padding: 0.85rem 0.75rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.sidebar-section {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 0.85rem 0.75rem 0.35rem;
+  font-weight: 600;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.62rem 0.85rem;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.84);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-bottom: 0.2rem;
+}
+
+.sidebar-link i {
+  font-size: 1.05rem;
+  width: 20px;
+  text-align: center;
+  opacity: 0.9;
+}
+
+.sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.sidebar-link.active {
+  background: var(--green-600);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  padding: 0.9rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+/* Main Content */
+.app-main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-topbar {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.8rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.app-content {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+/* Cards */
+.card-clean {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(16, 36, 62, 0.04);
+}
+
+.card-clean .card-header {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.95rem 1.25rem;
+  border-radius: 12px 12px 0 0;
+  font-weight: 600;
+  color: var(--navy-800);
+}
+
+/* Stat Cards */
+.stat-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: 100%;
+  box-shadow: 0 1px 3px rgba(16, 36, 62, 0.04);
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+
+.stat-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--navy-800);
+  line-height: 1.2;
+}
+
+.stat-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+}
+
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.stat-icon.navy {
+  background: var(--navy-100);
+  color: var(--navy-800);
+}
+
+.stat-icon.green {
+  background: var(--green-100);
+  color: var(--green-600);
+}
+
+.stat-icon.amber {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.stat-icon.red {
+  background: #FEE2E2;
+  color: #DC2626;
+}
+
+/* Dashboard Hero Banner (dengan gambar MinyaKita & Sembako) */
+.dashboard-hero {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 205px;
+  padding: 2rem 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  color: #FFFFFF;
+  background:
+    linear-gradient(95deg, rgba(16, 36, 62, 0.88) 0%, rgba(16, 36, 62, 0.60) 45%, rgba(16, 36, 62, 0.12) 100%),
+    url('../img/hero-sembako.jpg') right 28% / cover no-repeat;
+  box-shadow: 0 10px 28px rgba(16, 36, 62, 0.16);
+}
+
+.dashboard-hero-title {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 0.45rem;
+  color: #FFFFFF;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.dashboard-hero-sub {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 0;
+  max-width: 540px;
+}
+
+.hero-period-pills .btn {
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+  background: rgba(16, 36, 62, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.hero-period-pills .btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+.hero-period-pills .btn.active {
+  background: #FFFFFF;
+  color: var(--navy-800);
+  border-color: #FFFFFF;
+}
+
+/* Vibrant Colored Stat Cards (Dashboard) */
+.stat-card-color {
+  border: none;
+  border-radius: 16px;
+  padding: 1.25rem 1.35rem;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: 100%;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card-color .stat-label {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+
+.stat-card-color .stat-value {
+  color: #FFFFFF;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.stat-card-color .stat-sub {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.76rem;
+  margin-top: 0.35rem;
+}
+
+.stat-card-color .stat-watermark {
+  font-size: 3.1rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+}
+
+.bg-grad-blue    { background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); }
+.bg-grad-green   { background: linear-gradient(135deg, #10B981 0%, #059669 100%); }
+.bg-grad-amber   { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); }
+.bg-grad-red     { background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%); }
+.bg-grad-navy    { background: linear-gradient(135deg, #1E3A8A 0%, #1B365D 100%); }
+.bg-grad-cyan    { background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%); }
+.bg-grad-purple  { background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%); }
+.bg-grad-emerald { background: linear-gradient(135deg, #16A34A 0%, #15803D 100%); }
+
+@media (max-width: 767.98px) {
+  .dashboard-hero {
+    padding: 1.35rem 1.25rem;
+    min-height: 170px;
+  }
+  .stat-card-color .stat-value {
+    font-size: 1.3rem;
+  }
+  .stat-card-color .stat-watermark {
+    font-size: 2.4rem;
+  }
+}
+
+/* Buttons */
+.btn-navy {
+  background-color: var(--navy-800);
+  border-color: var(--navy-800);
+  color: #FFFFFF;
+}
+
+.btn-navy:hover, .btn-navy:focus {
+  background-color: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #FFFFFF;
+}
+
+.btn-outline-navy {
+  color: var(--navy-800);
+  border-color: var(--navy-800);
+}
+
+.btn-outline-navy:hover {
+  background-color: var(--navy-800);
+  color: #FFFFFF;
+}
+
+.btn-emerald {
+  background-color: var(--green-600);
+  border-color: var(--green-600);
+  color: #FFFFFF;
+}
+
+.btn-emerald:hover, .btn-emerald:focus {
+  background-color: var(--green-700);
+  border-color: var(--green-700);
+  color: #FFFFFF;
+}
+
+/* Tables */
+.table-clean thead th {
+  background-color: #F8FAFC;
+  color: var(--navy-800);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.75rem 0.9rem;
+  white-space: nowrap;
+}
+
+.table-clean tbody td {
+  padding: 0.72rem 0.9rem;
+  vertical-align: middle;
+  border-color: #F1F5F9;
+}
+
+/* Soft Badges */
+.badge-soft-success {
+  background: var(--green-100);
+  color: var(--green-700);
+  font-weight: 600;
+}
+
+.badge-soft-navy {
+  background: var(--navy-100);
+  color: var(--navy-800);
+  font-weight: 600;
+}
+
+.badge-soft-warning {
+  background: #FEF3C7;
+  color: #92400E;
+  font-weight: 600;
+}
+
+.badge-soft-danger {
+  background: #FEE2E2;
+  color: #B91C1C;
+  font-weight: 600;
+}
+
+/* Sidebar Overlay on Mobile */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 36, 62, 0.45);
+  z-index: 1035;
+}
+
+@media (max-width: 991.98px) {
+  .app-sidebar {
+    transform: translateX(-100%);
+  }
+  .app-sidebar.show {
+    transform: translateX(0);
+  }
+  .sidebar-backdrop.show {
+    display: block;
+  }
+  .app-main {
+    margin-left: 0;
+  }
+  .app-content {
+    padding: 1rem;
+  }
+  .app-topbar {
+    padding: 0.75rem 1rem;
+  }
+}
+
+/* POS Kasir */
+.pos-item-card {
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.85rem;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.pos-item-card:hover {
+  border-color: var(--green-600);
+  background: #FAFDFB;
+}
+
+.pos-item-card.out-of-stock {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Login Page */
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1B365D 0%, #10243E 60%, #14532D 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 2.25rem 2rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* Print utilities */
+@media print {
+  .no-print, .app-sidebar, .app-topbar, .sidebar-backdrop {
+    display: none !important;
+  }
+  .app-main {
+    margin-left: 0 !important;
+  }
+  body {
+    background: #fff !important;
+  }
+}
