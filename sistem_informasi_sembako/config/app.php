@@ -1,4 +1,4 @@
-<?php
+
 /**
  * Helper inti aplikasi: sesi, keamanan CSRF, autentikasi, format, kode otomatis, dan log aktivitas
  */
@@ -16,10 +16,7 @@ if (session_status() === PHP_SESSION_NONE) {
 require_once __DIR__ . '/database.php';
 
 define('APP_NAME', 'SISTEM INFORMASI PENJUALAN SEMBAKO');
-define('APP_SHORT', 'SI Sembako');
-define('STORE_NAME', 'Toko Sembako Amanah Sejahtera');
-define('STORE_ADDRESS', 'Jl. Raya Gadingrejo No. 22, Pringsewu Indonesia');
-define('STORE_PHONE', '0853-7976-3891');
+
 
 /**
  * Escape HTML untuk mencegah XSS
